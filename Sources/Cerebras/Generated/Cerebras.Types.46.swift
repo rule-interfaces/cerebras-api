@@ -1,0 +1,56 @@
+public import JSON
+public import JSON_Macros
+
+extension Cerebras {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct ChatCompletionChoice: Hashable, Sendable, JSON.Coded {
+        public var index: Int64
+        public var message: Cerebras.ChatCompletionResponseMessage
+        public var finishReason: Cerebras.ChatCompletionChoice.FinishReason?
+        public var logprobs: Cerebras.ChatCompletionLogProbs?
+        public var reasoningLogprobs: Cerebras.ChatCompletionLogProbs?
+
+        public init(
+            index: Int64,
+            message: Cerebras.ChatCompletionResponseMessage,
+            finishReason: Cerebras.ChatCompletionChoice.FinishReason? = nil,
+            logprobs: Cerebras.ChatCompletionLogProbs? = nil,
+            reasoningLogprobs: Cerebras.ChatCompletionLogProbs? = nil
+        ) {
+            self.index = index
+            self.message = message
+            self.finishReason = finishReason
+            self.logprobs = logprobs
+            self.reasoningLogprobs = reasoningLogprobs
+        }
+    }
+}
+
+extension Cerebras.ChatCompletionChoice {
+    public enum FinishReason: Hashable, Sendable, JSON.Coded, RawRepresentable {
+        case stop
+        case length
+        case contentFilter
+        case toolCalls
+        case other(String)
+        public init(rawValue: String) {
+            self =
+                switch rawValue {
+                case "stop": .stop
+                case "length": .length
+                case "content_filter": .contentFilter
+                case "tool_calls": .toolCalls
+                default: .other(rawValue)
+                }
+        }
+        public var rawValue: String {
+            switch self {
+            case .stop: "stop"
+            case .length: "length"
+            case .contentFilter: "content_filter"
+            case .toolCalls: "tool_calls"
+            case .other(let value): value
+            }
+        }
+    }
+}

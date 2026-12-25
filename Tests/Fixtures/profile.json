@@ -1,0 +1,1 @@
+{"namespace": "Cerebras", "oneModule": true, "omitted": ["X-Amz-Cf-Id", "CF-RAY"], "values": {"SystemMessageRequest": {"role": ["system"]}, "DeveloperMessageRequest": {"role": ["developer"]}, "UserMessageRequest": {"role": ["user"]}, "AssistantMessageRequest": {"role": ["assistant"]}, "ToolMessageRequest": {"role": ["tool"]}}}
