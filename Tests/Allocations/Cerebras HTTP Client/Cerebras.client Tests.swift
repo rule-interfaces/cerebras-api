@@ -15,8 +15,6 @@
                 IETF.RFC.`9110`.Message.Response(status: .init(202), headers: [], content: [])
             }
             let token: IETF.RFC.`6750`.Bearer = try .parse(from: "Bearer secret")
-            // The client is a value of closures and texts: the origin, the Accept header and the
-            // bearer header each build theirs once.
             Self.record("Cerebras.client(token:over:)", expected: 13) {
                 do throws(IETF.RFC.`9110`.Field.Error) {
                     Benchmark.consume(try Cerebras.client(token: token, over: network))
