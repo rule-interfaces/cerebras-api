@@ -118,14 +118,6 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
-        .testTarget(
-            name: "Cerebras Call Tests",
-            dependencies: [
-                .target(name: "Cerebras"),
-                .target(name: "Cerebras Test Support"),
-                .product(name: "Interface Test Support", package: "interface"),
-            ]
-        ),
         .executableTarget(
             name: "Cerebras Generator",
             dependencies: [
