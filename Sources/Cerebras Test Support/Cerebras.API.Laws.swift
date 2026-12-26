@@ -1,7 +1,6 @@
 public import Cerebras
 
 extension Cerebras.API {
-    @frozen
     public enum Laws {}
 }
 
