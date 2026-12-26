@@ -33,54 +33,56 @@
             init(_ chunks: Chunks.AsyncIterator) {
                 self.chunks = chunks
             }
-
-            public mutating func next(isolation actor: isolated (any Actor)? = #isolation) async throws(Cerebras.Failure) -> Element? {
-                while !isFinished {
-                    if let part = pending.popFirst() {
-                        guard case .event(let event) = part, let data = event.data else { continue }
-                        guard data != "[DONE]" else {
-                            isFinished = true
-                            break
-                        }
-                        return try Self.value(data)
-                    }
-                    let chunk: [Byte]?
-                    do {
-                        chunk = try await chunks.next(isolation: actor)
-                    } catch {
-                        isFinished = true
-                        throw .unreachable
-                    }
-                    guard let chunk else {
-                        isFinished = true
-                        throw .unreadable
-                    }
-                    pending = ArraySlice(source.receive(chunk.lazy.map(\.bitPattern)))
-                }
-                return nil
-            }
-
-            private static func value(_ data: String) throws(Cerebras.Failure) -> Element {
-                let bytes = [UInt8](data.utf8).map(Byte.init(bitPattern:))
-                var refusal: Cerebras.ErrorChunkResponse?
-                do throws(JSON.Error) {
-                    refusal = try Cerebras.ErrorChunkResponse.coder.parse(bytes.span)
-                } catch {
-                    refusal = nil
-                }
-                if let refusal {
-                    throw .refused(.init(Int(refusal.statusCode)), reason: refusal.error.message)
-                }
-                do throws(JSON.Error) {
-                    return try Element.coder.parse(bytes.span)
-                } catch {
-                    throw .unreadable
-                }
-            }
         }
 
         public func makeAsyncIterator() -> AsyncIterator {
             AsyncIterator(chunks.makeAsyncIterator())
+        }
+    }
+
+    extension Cerebras.Events.AsyncIterator {
+        public mutating func next(isolation actor: isolated (any Actor)? = #isolation) async throws(Cerebras.Failure) -> Element? {
+            while !isFinished {
+                if let part = pending.popFirst() {
+                    guard case .event(let event) = part, let data = event.data else { continue }
+                    guard data != "[DONE]" else {
+                        isFinished = true
+                        break
+                    }
+                    return try Self.value(data)
+                }
+                let chunk: [Byte]?
+                do {
+                    chunk = try await chunks.next(isolation: actor)
+                } catch {
+                    isFinished = true
+                    throw .unreachable
+                }
+                guard let chunk else {
+                    isFinished = true
+                    throw .unreadable
+                }
+                pending = ArraySlice(source.receive(chunk.lazy.map(\.bitPattern)))
+            }
+            return nil
+        }
+
+        private static func value(_ data: String) throws(Cerebras.Failure) -> Element {
+            let bytes = [UInt8](data.utf8).map(Byte.init(bitPattern:))
+            var refusal: Cerebras.ErrorChunkResponse?
+            do throws(JSON.Error) {
+                refusal = try Cerebras.ErrorChunkResponse.coder.parse(bytes.span)
+            } catch {
+                refusal = nil
+            }
+            if let refusal {
+                throw .refused(.init(Int(refusal.statusCode)), reason: refusal.error.message)
+            }
+            do throws(JSON.Error) {
+                return try Element.coder.parse(bytes.span)
+            } catch {
+                throw .unreadable
+            }
         }
     }
 
