@@ -24,7 +24,7 @@
             let asked = Mutex<[HTTP.Router.Request]>([])
             let network = HTTP.Client.answered { request in
                 asked.withLock { $0.append(request) }
-                return .init(status: .ok, headers: [], content: #"{"data":[{"id":"llama3.1-8b"}]}"#.utf8.map(Byte.init(bitPattern:)))
+                return .init(status: .ok, headers: [], content: #"{"data":[{"id":"llama3.1-8b","object":"model"}],"object":"list"}"#.utf8.map(Byte.init(bitPattern:)))
             }
             let cerebras = Cerebras.API(over: try Cerebras.client(token: try .parse(from: "Bearer secret"), over: network))
 

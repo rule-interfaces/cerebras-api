@@ -6,15 +6,292 @@
     "GET /v1/models/{model_id}": "v1.model(_:).get",
     "GET /v1/tcp_warming": "v1.tcpWarming.get",
     "POST /v1/chat/completions": "v1.chat.completions.create",
-    "POST /v1/completions": "v1.completions.create"
+    "POST /v1/chat/completions (stream)": "v1.chat.completions.createStream",
+    "POST /v1/completions": "v1.completions.create",
+    "POST /v1/completions (stream)": "v1.completions.createStream"
+  },
+  "cases": {
+    "Cerebras.API.Public.V1.Models.Reply.GetModelId": {
+      "HuggingFaceModel": "huggingFaceModel",
+      "OpenRouterModel": "openRouterModel",
+      "PublicModel": "publicModel"
+    },
+    "Cerebras.API.Public.V1.Models.Reply.GetQuery": {
+      "HuggingFaceModelsResponse": "huggingFaceModelsResponse",
+      "OpenRouterModelsResponse": "openRouterModelsResponse",
+      "PublicModelsListResponse": "publicModelsListResponse"
+    },
+    "Cerebras.API.Public.V1.Models.Request.GetModelIdQuery.Format": {
+      "default": "default",
+      "huggingface": "huggingface",
+      "openrouter": "openrouter"
+    },
+    "Cerebras.API.Public.V1.Models.Request.GetQuery.Format": {
+      "default": "default",
+      "huggingface": "huggingface",
+      "openrouter": "openrouter"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.Messages": {
+      "AssistantMessageRequest": "assistantMessageRequest",
+      "DeveloperMessageRequest": "developerMessageRequest",
+      "SystemMessageRequest": "systemMessageRequest",
+      "ToolMessageRequest": "toolMessageRequest",
+      "UserMessageRequest": "userMessageRequest"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ReasoningEffort": {
+      "high": "high",
+      "low": "low",
+      "max": "max",
+      "medium": "medium",
+      "minimal": "minimal",
+      "none": "none",
+      "xhigh": "xhigh"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ReasoningFormat": {
+      "hidden": "hidden",
+      "none": "none",
+      "parsed": "parsed",
+      "raw": "raw",
+      "text_parsed": "textParsed"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ResponseFormat": {
+      "ResponseFormatJSONObject": "responseFormatJsonObject",
+      "ResponseFormatJSONSchema": "responseFormatJsonSchema",
+      "ResponseFormatText": "responseFormatText"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ServiceTier": {
+      "auto": "auto",
+      "default": "default",
+      "flex": "flex",
+      "priority": "priority"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.Stop": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ToolChoice": {
+      "ChoiceObject": "choiceObject",
+      "ToolChoice": "choice"
+    },
+    "Cerebras.API.V1.Chat.Completions.Request.Create.ToolChoice.Choice": {
+      "auto": "auto",
+      "none": "none",
+      "required": "required"
+    },
+    "Cerebras.API.V1.Completions.Request.Create.Prompt": {
+      "integer[]": "integerList",
+      "integer[][]": "integerLists",
+      "string": "text",
+      "string[]": "textList"
+    },
+    "Cerebras.API.V1.Completions.Request.Create.ReasoningFormat": {
+      "hidden": "hidden",
+      "none": "none",
+      "parsed": "parsed",
+      "raw": "raw",
+      "text_parsed": "textParsed"
+    },
+    "Cerebras.API.V1.Completions.Request.Create.Stop": {
+      "string": "text",
+      "string[]": "list"
+    },
+    "Cerebras.API.V1.Models.Reply.GetModelId": {
+      "HuggingFaceModel": "huggingFaceModel",
+      "ModelMetadata": "modelMetadata",
+      "OpenRouterModel": "openRouterModel",
+      "PublicModel": "publicModel"
+    },
+    "Cerebras.API.V1.Models.Reply.GetQuery": {
+      "HuggingFaceModelsResponse": "huggingFaceModelsResponse",
+      "ModelMetadataList": "modelMetadataList",
+      "OpenRouterModelsResponse": "openRouterModelsResponse"
+    },
+    "Cerebras.API.V1.Models.Request.GetModelIdQuery.Format": {
+      "default": "default",
+      "huggingface": "huggingface",
+      "openrouter": "openrouter"
+    },
+    "Cerebras.API.V1.Models.Request.GetQuery.Format": {
+      "default": "default",
+      "huggingface": "huggingface",
+      "openrouter": "openrouter"
+    },
+    "Cerebras.AssistantMessageRequest.Content": {
+      "TextContent[]": "list",
+      "string": "text"
+    },
+    "Cerebras.AssistantMessageRequest.Reasoning": {
+      "TextContent[]": "list",
+      "string": "text"
+    },
+    "Cerebras.AssistantMessageRequest.Role": {
+      "assistant": "assistant"
+    },
+    "Cerebras.AssistantToolCall.TypeValue": {
+      "function": "function"
+    },
+    "Cerebras.ChatChunkChoice.FinishReason": {
+      "content_filter": "contentFilter",
+      "length": "length",
+      "stop": "stop",
+      "tool_calls": "toolCalls"
+    },
+    "Cerebras.ChatChunkResponse.Object": {
+      "chat.completion.chunk": "chatCompletionChunk"
+    },
+    "Cerebras.ChatCompletionChoice.FinishReason": {
+      "content_filter": "contentFilter",
+      "length": "length",
+      "stop": "stop",
+      "tool_calls": "toolCalls"
+    },
+    "Cerebras.ChatCompletionResponse.Object": {
+      "chat.completion": "chatCompletion"
+    },
+    "Cerebras.ChatCompletionResponseMessage.Role": {
+      "assistant": "assistant",
+      "system": "system",
+      "tool": "tool",
+      "user": "user"
+    },
+    "Cerebras.ChunkAssistantToolCall.TypeValue": {
+      "function": "function"
+    },
+    "Cerebras.ChunkResponseMessage.Role": {
+      "assistant": "assistant",
+      "system": "system",
+      "tool": "tool",
+      "user": "user"
+    },
+    "Cerebras.CompletionChoice.FinishReason": {
+      "content_filter": "contentFilter",
+      "length": "length",
+      "stop": "stop",
+      "tool_calls": "toolCalls"
+    },
+    "Cerebras.CompletionResponse.Object": {
+      "text_completion": "textCompletion"
+    },
+    "Cerebras.CreateChatCompletionResponse": {
+      "ChatChunkResponse": "chatCompletionChunk",
+      "ChatCompletionResponse": "chatCompletion",
+      "ErrorChunkResponse": "errorChunkResponse"
+    },
+    "Cerebras.CreateCompletionResponse": {
+      "CompletionResponse": "textCompletion",
+      "ErrorChunkResponse": "errorChunkResponse"
+    },
+    "Cerebras.DeveloperMessageRequest.Content": {
+      "any[]": "list",
+      "string": "text"
+    },
+    "Cerebras.DeveloperMessageRequest.Content.List": {
+      "ImageContent": "imageContent",
+      "ImageUrlContent": "imageUrlContent",
+      "TextContent": "textContent"
+    },
+    "Cerebras.DeveloperMessageRequest.Role": {
+      "developer": "developer"
+    },
+    "Cerebras.HuggingFaceModel.Object": {
+      "model": "model"
+    },
+    "Cerebras.HuggingFaceModelsResponse.Object": {
+      "list": "list"
+    },
+    "Cerebras.ImageContent.TypeValue": {
+      "image": "image"
+    },
+    "Cerebras.ImageUrl.Detail": {
+      "auto": "auto",
+      "high": "high",
+      "low": "low",
+      "medium": "medium",
+      "original": "original"
+    },
+    "Cerebras.ImageUrlContent.TypeValue": {
+      "image_url": "imageUrl"
+    },
+    "Cerebras.ModelArchitecture.Modality": {
+      "multimodal": "multimodal",
+      "text": "text",
+      "text+vision": "textVision"
+    },
+    "Cerebras.ModelMetadata.Object": {
+      "model": "model"
+    },
+    "Cerebras.ModelMetadataList.Object": {
+      "list": "list"
+    },
+    "Cerebras.Prediction.Content": {
+      "TextContent[]": "list",
+      "string": "text"
+    },
+    "Cerebras.Prediction.TypeValue": {
+      "content": "content"
+    },
+    "Cerebras.PublicModel.Object": {
+      "model": "model"
+    },
+    "Cerebras.PublicModelsListResponse.Object": {
+      "list": "list"
+    },
+    "Cerebras.ResponseFormatJSONObject.TypeValue": {
+      "json_object": "jsonObject"
+    },
+    "Cerebras.ResponseFormatJSONSchema.TypeValue": {
+      "json_schema": "jsonSchema"
+    },
+    "Cerebras.ResponseFormatText.TypeValue": {
+      "text": "text"
+    },
+    "Cerebras.SystemMessageRequest.Content": {
+      "any[]": "list",
+      "string": "text"
+    },
+    "Cerebras.SystemMessageRequest.Content.List": {
+      "ImageContent": "imageContent",
+      "ImageUrlContent": "imageUrlContent",
+      "TextContent": "textContent"
+    },
+    "Cerebras.SystemMessageRequest.Role": {
+      "system": "system"
+    },
+    "Cerebras.TextContent.TypeValue": {
+      "text": "text"
+    },
+    "Cerebras.ToolMessageRequest.Content": {
+      "any[]": "list",
+      "string": "text"
+    },
+    "Cerebras.ToolMessageRequest.Content.List": {
+      "ImageContent": "imageContent",
+      "ImageUrlContent": "imageUrlContent",
+      "TextContent": "textContent"
+    },
+    "Cerebras.ToolMessageRequest.Role": {
+      "tool": "tool"
+    },
+    "Cerebras.UserMessageRequest.Content": {
+      "any[]": "list",
+      "string": "text"
+    },
+    "Cerebras.UserMessageRequest.Content.List": {
+      "ImageContent": "imageContent",
+      "ImageUrlContent": "imageUrlContent",
+      "TextContent": "textContent"
+    },
+    "Cerebras.UserMessageRequest.Role": {
+      "user": "user"
+    }
   },
   "nested": [
     "Cerebras.API.Public.V1.Models.Reply.GetModelId",
     "Cerebras.API.Public.V1.Models.Reply.GetQuery",
     "Cerebras.API.Public.V1.Models.Request.GetModelIdQuery",
     "Cerebras.API.Public.V1.Models.Request.GetModelIdQuery.Format",
-    "Cerebras.API.Public.V1.Models.Request.GetQueryQuery",
-    "Cerebras.API.Public.V1.Models.Request.GetQueryQuery.Format",
+    "Cerebras.API.Public.V1.Models.Request.GetQuery",
+    "Cerebras.API.Public.V1.Models.Request.GetQuery.Format",
     "Cerebras.API.V1.Chat.Completions.Request.Create",
     "Cerebras.API.V1.Chat.Completions.Request.Create.Messages",
     "Cerebras.API.V1.Chat.Completions.Request.Create.ReasoningEffort",
@@ -36,26 +313,49 @@
     "Cerebras.API.V1.Models.Reply.GetQuery",
     "Cerebras.API.V1.Models.Request.GetModelIdQuery",
     "Cerebras.API.V1.Models.Request.GetModelIdQuery.Format",
-    "Cerebras.API.V1.Models.Request.GetQueryQuery",
-    "Cerebras.API.V1.Models.Request.GetQueryQuery.Format",
+    "Cerebras.API.V1.Models.Request.GetQuery",
+    "Cerebras.API.V1.Models.Request.GetQuery.Format",
     "Cerebras.AssistantMessageRequest.Content",
     "Cerebras.AssistantMessageRequest.Reasoning",
+    "Cerebras.AssistantMessageRequest.Role",
+    "Cerebras.AssistantToolCall.TypeValue",
     "Cerebras.ChatChunkChoice.FinishReason",
+    "Cerebras.ChatChunkResponse.Object",
     "Cerebras.ChatCompletionChoice.FinishReason",
+    "Cerebras.ChatCompletionResponse.Object",
     "Cerebras.ChatCompletionResponseMessage.Role",
+    "Cerebras.ChunkAssistantToolCall.TypeValue",
     "Cerebras.ChunkResponseMessage.Role",
     "Cerebras.CompletionChoice.FinishReason",
+    "Cerebras.CompletionResponse.Object",
     "Cerebras.DeveloperMessageRequest.Content",
     "Cerebras.DeveloperMessageRequest.Content.List",
+    "Cerebras.DeveloperMessageRequest.Role",
+    "Cerebras.HuggingFaceModel.Object",
+    "Cerebras.HuggingFaceModelsResponse.Object",
+    "Cerebras.ImageContent.TypeValue",
     "Cerebras.ImageUrl.Detail",
+    "Cerebras.ImageUrlContent.TypeValue",
     "Cerebras.ModelArchitecture.Modality",
+    "Cerebras.ModelMetadata.Object",
+    "Cerebras.ModelMetadataList.Object",
     "Cerebras.Prediction.Content",
+    "Cerebras.Prediction.TypeValue",
+    "Cerebras.PublicModel.Object",
+    "Cerebras.PublicModelsListResponse.Object",
+    "Cerebras.ResponseFormatJSONObject.TypeValue",
+    "Cerebras.ResponseFormatJSONSchema.TypeValue",
+    "Cerebras.ResponseFormatText.TypeValue",
     "Cerebras.SystemMessageRequest.Content",
     "Cerebras.SystemMessageRequest.Content.List",
+    "Cerebras.SystemMessageRequest.Role",
+    "Cerebras.TextContent.TypeValue",
     "Cerebras.ToolMessageRequest.Content",
     "Cerebras.ToolMessageRequest.Content.List",
+    "Cerebras.ToolMessageRequest.Role",
     "Cerebras.UserMessageRequest.Content",
-    "Cerebras.UserMessageRequest.Content.List"
+    "Cerebras.UserMessageRequest.Content.List",
+    "Cerebras.UserMessageRequest.Role"
   ],
   "operations": {
     "GET /public/v1/models": "public.v1.models.get(_:)",
@@ -64,7 +364,9 @@
     "GET /v1/models/{model_id}": "v1.models.get(modelId:_:)",
     "GET /v1/tcp_warming": "v1.tcpWarming.get()",
     "POST /v1/chat/completions": "v1.chat.completions.create(_:_:)",
-    "POST /v1/completions": "v1.completions.create(_:_:)"
+    "POST /v1/chat/completions (stream)": "v1.chat.completions.createStream(_:_:)",
+    "POST /v1/completions": "v1.completions.create(_:_:)",
+    "POST /v1/completions (stream)": "v1.completions.createStream(_:_:)"
   },
   "types": {
     "AssistantMessageRequest": "AssistantMessageRequest",

@@ -23,7 +23,7 @@ extension Cerebras.API {
 
 extension Cerebras.API.Test.Unit {
     static let chat = Cerebras.API.V1.Chat.Completions.Request.Create(
-        messages: [.userMessageRequest(.init(content: .text("What is Generative AI?"), role: "user"))],
+        messages: [.userMessageRequest(.init(content: .text("What is Generative AI?")))],
         model: "llama3.1-8b"
     )
 
@@ -48,7 +48,7 @@ extension Cerebras.API.Test.Unit {
         #expect(request.target.reference == "/v1/chat/completions")
         #expect(request.headers[.init(unchecked: "X-delay-time")].first?.text == "0.5")
         #expect(request.headers[.contentType].first?.text == "application/json")
-        #expect(Self.text(request.content) == Self.body)
+        #expect(Self.text(request.content) == Self.body.dropLast() + #","stream":false}"#)
         #expect(try Cerebras.API.Laws.reads(call))
     }
 

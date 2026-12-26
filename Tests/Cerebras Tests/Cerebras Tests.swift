@@ -54,7 +54,7 @@ extension Cerebras.Test.Unit {
             Cerebras.API.V1.Chat.Completions.Request.Create.self,
             #"{"max_completion_tokens":-1,"messages":[{"content":"You are a helpful assistant running on a CS-3 hardware at Cerebras Systems","role":"system"},{"content":"What is Generative AI?","role":"user"}],"min_tokens":1000,"model":"llama3.1-8b","seed":0,"stop_sequence":null,"stream":false,"temperature":0,"top_p":1}"#,
             writes:
-                #"{"messages":[{"content":"You are a helpful assistant running on a CS-3 hardware at Cerebras Systems","role":"system"},{"content":"What is Generative AI?","role":"user"}],"model":"llama3.1-8b","max_completion_tokens":-1,"min_tokens":1000,"seed":0,"stream":false,"temperature":0.0,"top_p":1.0}"#
+                #"{"messages":[{"content":"You are a helpful assistant running on a CS-3 hardware at Cerebras Systems","role":"system"},{"content":"What is Generative AI?","role":"user"}],"model":"llama3.1-8b","max_completion_tokens":-1,"min_tokens":1000,"seed":0,"temperature":0.0,"top_p":1.0}"#
         )
     }
 
@@ -73,7 +73,7 @@ extension Cerebras.Test.Unit {
         try Self.roundTrip(
             Cerebras.API.V1.Completions.Request.Create.self,
             #"{"model":"llama3.1-70b","prompt":"Micheael Jordan is born in ","stream":true}"#,
-            writes: #"{"model":"llama3.1-70b","prompt":"Micheael Jordan is born in ","stream":true}"#
+            writes: #"{"model":"llama3.1-70b","prompt":"Micheael Jordan is born in "}"#
         )
     }
 

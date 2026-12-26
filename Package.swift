@@ -14,18 +14,16 @@ let package = Package(
     products: [
         .library(name: "Cerebras", targets: ["Cerebras"]),
         .library(name: "Cerebras HTTP Client", targets: ["Cerebras HTTP Client"]),
-        .library(name: "Cerebras Streaming", targets: ["Cerebras Streaming"]),
         .library(name: "Cerebras Test Support", targets: ["Cerebras Test Support"]),
     ],
     traits: [
         .trait(name: "HTTPClient", description: "Cerebras HTTP Client: the origin and the bearer token over http-client"),
-        .trait(name: "Streaming", description: "Cerebras Streaming: chat completions and completions read as they arrive, over server-sent events"),
         .trait(name: "Generator", description: "Cerebras Generator: writes Sources/Cerebras/Generated from the pinned description"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
-        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON"]),
+        .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Stream"]),
         .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros"]),
         .package(
             url: "https://github.com/rule-codes/openapi",
@@ -38,7 +36,6 @@ let package = Package(
             traits: [.trait(name: "Interface", condition: .when(traits: ["HTTPClient"]))]
         ),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
-        .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -46,6 +43,20 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
+        .target(
+            name: "Cerebras Types",
+            dependencies: [
+                .product(name: "Byte", package: "byte"),
+                .product(name: "Coder", package: "coder"),
+                .product(name: "Coder Macros", package: "coder"),
+                .product(name: "HTTP", package: "http"),
+                .product(name: "HTTP Router", package: "http-router"),
+                .product(name: "HTTP Router Interface", package: "http-router"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "JSON", package: "json"),
+                .product(name: "JSON Macros", package: "json"),
+            ]
+        ),
         .target(
             name: "Cerebras",
             dependencies: [
@@ -59,10 +70,11 @@ let package = Package(
                 .product(name: "JSON Macros", package: "json"),
                 .product(name: "Form", package: "form"),
                 .product(name: "Form Macros", package: "form"),
-                .product(name: "Coder", package: "coder"),
                 .product(name: "Coder Macros", package: "coder"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
-                .product(name: "Byte", package: "byte"),
+                .target(name: "Cerebras Types"),
+                .product(name: "HTTP Router Reply", package: "http-router"),
+                .product(name: "HTTP Router Stream", package: "http-router"),
             ]
         ),
         .target(
@@ -74,20 +86,6 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 6750", package: "ietf-rfc-6750", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["HTTPClient"])),
-            ]
-        ),
-        .target(
-            name: "Cerebras Streaming",
-            dependencies: [
-                .target(name: "Cerebras"),
-                .product(name: "Byte", package: "byte", condition: .when(traits: ["Streaming"])),
-                .product(name: "HTTP", package: "http", condition: .when(traits: ["Streaming"])),
-                .product(name: "HTTP Router", package: "http-router", condition: .when(traits: ["Streaming"])),
-                .product(name: "HTTP Router Interface", package: "http-router", condition: .when(traits: ["Streaming"])),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["Streaming"])),
-                .product(name: "JSON", package: "json", condition: .when(traits: ["Streaming"])),
-                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Streaming"])),
-                .product(name: "WHATWG HTML Server Sent Events", package: "whatwg-html", condition: .when(traits: ["Streaming"])),
             ]
         ),
         .target(
@@ -103,7 +101,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Cerebras"),
                 .target(name: "Cerebras HTTP Client"),
-                .target(name: "Cerebras Streaming"),
                 .target(name: "Cerebras Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),

@@ -13,7 +13,7 @@ struct `Cerebras Call Tests` {
 
         let model = try await cerebras.v1.models.get(modelId: "llama3.1-8b", .init())
 
-        #expect(model == .model(.init(id: "llama3.1-8b")))
+        #expect(model == .modelMetadata(.init(id: "llama3.1-8b")))
         #expect(try Cerebras.API.router.request(for: call).target.reference == "/v1/models/llama3.1-8b")
         _ = get
     }

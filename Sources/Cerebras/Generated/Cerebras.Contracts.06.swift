@@ -1,3 +1,4 @@
+public import Cerebras_Types
 import Coder_Macros
 public import Form
 public import Form_Macros
@@ -6,76 +7,75 @@ public import HTTP_Router
 public import HTTP_Router_Form
 public import HTTP_Router_Interface
 public import HTTP_Router_JSON
+public import HTTP_Router_Reply
+public import HTTP_Router_Stream
 import IETF_RFC_9110
 public import Interface
 public import JSON
 public import JSON_Macros
 
-extension Cerebras.API.V1 {
-    @Interface(inputConformances: ["Swift.Hashable", "Swift.Sendable"])
+extension CerebrasContracts.API.V1 {
+    @Interface(.concrete, inputConformances: ["Swift.Hashable", "Swift.Sendable"])
     public struct Completions: Completions.Interface, Sendable {
         public protocol Interface {
+            func createStream(
+                _ headers: CerebrasContracts.API.V1.Completions.Request.CreateHeaders,
+                _ request: CerebrasContracts.API.V1.Completions.Request.Create
+            ) async throws(Cerebras.Failure) -> HTTP.Stream<Cerebras.CompletionResponse, Cerebras.Failure>
             func create(
-                _ headers: Cerebras.API.V1.Completions.Request.CreateHeaders,
-                _ request: Cerebras.API.V1.Completions.Request.Create
+                _ headers: CerebrasContracts.API.V1.Completions.Request.CreateHeaders,
+                _ request: CerebrasContracts.API.V1.Completions.Request.Create
             ) async throws(Cerebras.Failure) -> Cerebras.CreateCompletionResponse
         }
     }
 }
 
-extension Cerebras.API.V1.Completions: HTTP.Interface {}
+extension CerebrasContracts.API.V1.Completions: HTTP.Interface {}
 
-extension Cerebras.API.V1.Completions.Create: HTTP.Operation {
+extension CerebrasContracts.API.V1.Completions.Create: HTTP.Operation {
     @HTTP.Route<Input>.Builder
     public static var route: HTTP.Route<Input> {
         .post
         "v1/completions"
-        HTTP.Header.record(Cerebras.API.V1.Completions.Request.CreateHeaders.self)
-        HTTP.Body.json(Cerebras.API.V1.Completions.Request.Create.self)
+        HTTP.Header.record(CerebrasContracts.API.V1.Completions.Request.CreateHeaders.self)
+        HTTP.Body.json(CerebrasContracts.API.V1.Completions.Request.Create.self, marking: "stream", as: false)
     }
 }
 
-extension Cerebras.API.V1.Completions {
+extension CerebrasContracts.API.V1.Completions.CreateStream: HTTP.Streaming {
+    public typealias Part = Cerebras.CompletionResponse
+
+    @HTTP.Route<Input>.Builder
+    public static var route: HTTP.Route<Input> {
+        .post
+        "v1/completions"
+        HTTP.Header.Exact<HTTP.Router.Request>(.accept, .init(unchecked: "text/event-stream"))
+        HTTP.Header.record(CerebrasContracts.API.V1.Completions.Request.CreateHeaders.self)
+        HTTP.Body.json(CerebrasContracts.API.V1.Completions.Request.Create.self, marking: "stream", as: true)
+    }
+
+    public static var stream: HTTP.Reply.Stream { .init(.events, end: .word("[DONE]")) }
+}
+
+extension CerebrasContracts.API.V1.Completions {
     public enum Request {}
 }
 
-extension Cerebras.API.V1.Completions.Request {
+extension CerebrasContracts.API.V1.Completions.Request {
     public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
         public var xDelayTime: Double?
 
         public init(xDelayTime: Double? = nil) {
             self.xDelayTime = xDelayTime
         }
-
-        public static var names: [String] { ["X-delay-time"] }
-        public static var lists: [String] { [] }
-        public static var prefixes: [String] { [] }
-
-        public init(values: Values, prefixed: [String: [String: String]]) {
-            self.init(xDelayTime: values.xDelayTime)
-        }
-
-        public var values: Values { .init(xDelayTime: xDelayTime) }
-
-        public var prefixed: [String: [String: String]] { [:] }
-
-        @Form(keys: .snake, arrays: .repeated)
-        public struct Values: Hashable, Sendable, Form.Coded {
-            @Named("X-delay-time")
-            public var xDelayTime: Double?
-
-            public init(xDelayTime: Double? = nil) {
-                self.xDelayTime = xDelayTime
-            }
-        }
     }
 }
 
-extension Cerebras.API.V1.Completions.Request {
+extension CerebrasContracts.API.V1.Completions.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Create: Hashable, Sendable, JSON.Coded {
         public var model: String
-        public var prompt: Cerebras.API.V1.Completions.Request.Create.Prompt
+        public var prompt: CerebrasContracts.API.V1.Completions.Request.Create.Prompt
         public var bestOf: Int64?
         public var echo: Bool?
         public var frequencyPenalty: Double?
@@ -87,11 +87,10 @@ extension Cerebras.API.V1.Completions.Request {
         public var n: Int64?
         public var presencePenalty: Double?
         public var promptCacheKey: String?
-        public var reasoningFormat: Cerebras.API.V1.Completions.Request.Create.ReasoningFormat?
+        public var reasoningFormat: CerebrasContracts.API.V1.Completions.Request.Create.ReasoningFormat?
         public var returnRawTokens: Bool?
         public var seed: Int64?
-        public var stop: Cerebras.API.V1.Completions.Request.Create.Stop?
-        public var stream: Bool?
+        public var stop: CerebrasContracts.API.V1.Completions.Request.Create.Stop?
         public var streamOptions: Cerebras.StreamOptions?
         public var suffix: String?
         public var temperature: Double?
@@ -100,7 +99,7 @@ extension Cerebras.API.V1.Completions.Request {
 
         public init(
             model: String,
-            prompt: Cerebras.API.V1.Completions.Request.Create.Prompt,
+            prompt: CerebrasContracts.API.V1.Completions.Request.Create.Prompt,
             bestOf: Int64? = nil,
             echo: Bool? = nil,
             frequencyPenalty: Double? = nil,
@@ -112,11 +111,10 @@ extension Cerebras.API.V1.Completions.Request {
             n: Int64? = nil,
             presencePenalty: Double? = nil,
             promptCacheKey: String? = nil,
-            reasoningFormat: Cerebras.API.V1.Completions.Request.Create.ReasoningFormat? = nil,
+            reasoningFormat: CerebrasContracts.API.V1.Completions.Request.Create.ReasoningFormat? = nil,
             returnRawTokens: Bool? = nil,
             seed: Int64? = nil,
-            stop: Cerebras.API.V1.Completions.Request.Create.Stop? = nil,
-            stream: Bool? = nil,
+            stop: CerebrasContracts.API.V1.Completions.Request.Create.Stop? = nil,
             streamOptions: Cerebras.StreamOptions? = nil,
             suffix: String? = nil,
             temperature: Double? = nil,
@@ -140,7 +138,6 @@ extension Cerebras.API.V1.Completions.Request {
             self.returnRawTokens = returnRawTokens
             self.seed = seed
             self.stop = stop
-            self.stream = stream
             self.streamOptions = streamOptions
             self.suffix = suffix
             self.temperature = temperature
@@ -150,92 +147,134 @@ extension Cerebras.API.V1.Completions.Request {
     }
 }
 
-extension Cerebras.API.V1.Completions.Request.Create {
-    public enum Prompt: Hashable, Sendable, JSON.Coded {
-        indirect case text(String)
-        indirect case list([String])
-        indirect case listValue([Int64])
-        indirect case listValueValue([[Int64]])
-        case other(JSON)
-        public static var coder: Cerebras.Alternatives<Self> {
-            .init(
-                read: { (json: JSON) throws(JSON.Error) in
-                    if json.isString { return .text(try String.coder.parse(json: json)) }
-                    if json.isArray {
-                        do throws(JSON.Error) { return .list(try JSON.Array(String.coder).parse(json: json)) } catch {}
-                    }
-                    if json.isArray {
-                        do throws(JSON.Error) { return .listValue(try JSON.Array(Int64.coder).parse(json: json)) } catch {}
-                    }
-                    if json.isArray { return .listValueValue(try JSON.Array(JSON.Array(Int64.coder)).parse(json: json)) }
-                    return .other(json)
-                },
-                write: { (value: Self) throws(JSON.Error) in
-                    switch value {
-                    case .text(let value): try String.coder.json(value)
-                    case .list(let value): try JSON.Array(String.coder).json(value)
-                    case .listValue(let value): try JSON.Array(Int64.coder).json(value)
-                    case .listValueValue(let value): try JSON.Array(JSON.Array(Int64.coder)).json(value)
-                    case .other(let value): value
-                    }
-                }
-            )
+extension CerebrasContracts.API.V1.Completions.Request.CreateHeaders {
+    public static var names: [String] { ["X-delay-time"] }
+    public static var lists: [String] { [] }
+    public static var prefixes: [String] { [] }
+
+    public init(values: Values, prefixed: [String: [String: String]]) {
+        self.init(xDelayTime: values.xDelayTime)
+    }
+
+    public var values: Values { .init(xDelayTime: xDelayTime) }
+
+    public var prefixed: [String: [String: String]] { [:] }
+}
+
+extension CerebrasContracts.API.V1.Completions.Request.CreateHeaders {
+    @Form(keys: .snake, arrays: .repeated)
+    public struct Values: Hashable, Sendable, Form.Coded {
+        @Named("X-delay-time")
+        public var xDelayTime: Double?
+
+        public init(xDelayTime: Double? = nil) {
+            self.xDelayTime = xDelayTime
         }
     }
 }
 
-extension Cerebras.API.V1.Completions.Request.Create {
-    public enum ReasoningFormat: Hashable, Sendable, JSON.Coded, RawRepresentable {
+extension CerebrasContracts.API.V1.Completions.Request.Create.Prompt {
+    public static var coder: Cerebras.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray {
+                    do throws(JSON.Error) {
+                        return .textList(try JSON.Array(String.coder).parse(json: json))
+                    } catch {}
+                }
+                if json.isArray {
+                    do throws(JSON.Error) {
+                        return .integerList(try JSON.Array(Int64.coder).parse(json: json))
+                    } catch {}
+                }
+                if json.isArray { return .integerLists(try JSON.Array(JSON.Array(Int64.coder)).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .textList(let value): try JSON.Array(String.coder).json(value)
+                case .integerList(let value): try JSON.Array(Int64.coder).json(value)
+                case .integerLists(let value): try JSON.Array(JSON.Array(Int64.coder)).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension CerebrasContracts.API.V1.Completions.Request.Create.ReasoningFormat {
+    public init(rawValue: String) {
+        self =
+            switch rawValue {
+            case "none": .none
+            case "parsed": .parsed
+            case "text_parsed": .textParsed
+            case "raw": .raw
+            case "hidden": .hidden
+            default: .other(rawValue)
+            }
+    }
+
+    public var rawValue: String { description }
+
+    public var description: String {
+        switch self {
+        case .none: "none"
+        case .parsed: "parsed"
+        case .textParsed: "text_parsed"
+        case .raw: "raw"
+        case .hidden: "hidden"
+        case .other(let value): value
+        }
+    }
+}
+
+extension CerebrasContracts.API.V1.Completions.Request.Create.Stop {
+    public static var coder: Cerebras.Alternatives<Self> {
+        .init(
+            read: { (json: JSON) throws(JSON.Error) in
+                if json.isString { return .text(try String.coder.parse(json: json)) }
+                if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
+                return .other(json)
+            },
+            write: { (value: Self) throws(JSON.Error) in
+                switch value {
+                case .text(let value): try String.coder.json(value)
+                case .list(let value): try JSON.Array(String.coder).json(value)
+                case .other(let value): value
+                }
+            }
+        )
+    }
+}
+
+extension CerebrasContracts.API.V1.Completions.Request.Create {
+    public enum Prompt: Hashable, Sendable, JSON.Coded {
+        indirect case text(String)
+        indirect case textList([String])
+        indirect case integerList([Int64])
+        indirect case integerLists([[Int64]])
+        case other(JSON)
+    }
+}
+
+extension CerebrasContracts.API.V1.Completions.Request.Create {
+    public enum ReasoningFormat: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case none
         case parsed
         case textParsed
         case raw
         case hidden
         case other(String)
-        public init(rawValue: String) {
-            self =
-                switch rawValue {
-                case "none": .none
-                case "parsed": .parsed
-                case "text_parsed": .textParsed
-                case "raw": .raw
-                case "hidden": .hidden
-                default: .other(rawValue)
-                }
-        }
-        public var rawValue: String {
-            switch self {
-            case .none: "none"
-            case .parsed: "parsed"
-            case .textParsed: "text_parsed"
-            case .raw: "raw"
-            case .hidden: "hidden"
-            case .other(let value): value
-            }
-        }
     }
 }
 
-extension Cerebras.API.V1.Completions.Request.Create {
+extension CerebrasContracts.API.V1.Completions.Request.Create {
     public enum Stop: Hashable, Sendable, JSON.Coded {
         indirect case text(String)
         indirect case list([String])
         case other(JSON)
-        public static var coder: Cerebras.Alternatives<Self> {
-            .init(
-                read: { (json: JSON) throws(JSON.Error) in
-                    if json.isString { return .text(try String.coder.parse(json: json)) }
-                    if json.isArray { return .list(try JSON.Array(String.coder).parse(json: json)) }
-                    return .other(json)
-                },
-                write: { (value: Self) throws(JSON.Error) in
-                    switch value {
-                    case .text(let value): try String.coder.json(value)
-                    case .list(let value): try JSON.Array(String.coder).json(value)
-                    case .other(let value): value
-                    }
-                }
-            )
-        }
     }
 }
