@@ -6,7 +6,7 @@ Class: composition.
 
 Independent: not made by, endorsed by or affiliated with Cerebras Systems.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 The API description `Tests/Fixtures/openapi.yml` keeps its vendor's licence, Apache 2.0 (`Tests/Fixtures/LICENSE-APACHE`, with `Tests/Fixtures/NOTICE.md`). Our AGPL and commercial licence cover only what we add.
 
