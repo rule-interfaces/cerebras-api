@@ -1,1 +1,1 @@
-{"namespace": "Cerebras", "omitted": ["X-Amz-Cf-Id", "CF-RAY"], "streams": {"POST /v1/chat/completions": {"kind": "events", "part": "ChatChunkResponse", "end": "[DONE]"}, "POST /v1/completions": {"kind": "events", "part": "CompletionResponse", "end": "[DONE]"}}}
+{"namespace": "Cerebras", "description": "Tests/Fixtures/openapi.yml", "omitted": ["X-Amz-Cf-Id", "CF-RAY"], "streams": {"POST /v1/chat/completions": {"kind": "events", "part": "ChatChunkResponse", "end": "[DONE]"}, "POST /v1/completions": {"kind": "events", "part": "CompletionResponse", "end": "[DONE]"}}}
