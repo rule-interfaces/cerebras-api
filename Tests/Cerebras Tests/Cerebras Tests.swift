@@ -19,9 +19,8 @@ extension Cerebras.Test.Unit {
         let bytes = text.utf8.map(Byte.init(bitPattern:))
         let value = try Value.coder.parse(bytes.span)
         _ = try Value.coder.json(value)
-        var out: [UInt8] = []
-        try Value.coder.serialize(value, into: &out)
-        #expect(Swift::String(decoding: out, as: UTF8.self) == expected)
+        let out: [Byte] = try Value.coder.serialize(value)
+        #expect(Swift::String(decoding: out.map(\.bitPattern), as: UTF8.self) == expected)
     }
 }
 
