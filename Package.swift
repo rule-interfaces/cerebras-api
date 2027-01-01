@@ -21,6 +21,7 @@ let package = Package(
         .trait(name: "Generator", description: "Cerebras Generator: writes Sources/Cerebras/Generated from the pinned description"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/async-sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Form", "Interface", "JSON", "Stream"]),
@@ -61,6 +62,7 @@ let package = Package(
         .target(
             name: "Cerebras",
             dependencies: [
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -93,6 +95,7 @@ let package = Package(
             name: "Cerebras Test Support",
             dependencies: [
                 .target(name: "Cerebras"),
+                .product(name: "Async Sequence", package: "async-sequence"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "JSON", package: "json"),
             ]

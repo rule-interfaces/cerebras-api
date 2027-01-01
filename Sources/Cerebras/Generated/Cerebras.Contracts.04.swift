@@ -1,3 +1,4 @@
+public import Async_Sequence
 public import Cerebras_Types
 import Coder_Macros
 public import Form
@@ -21,7 +22,7 @@ extension CerebrasContracts.API.V1.Chat {
             func createStream(
                 _ headers: CerebrasContracts.API.V1.Chat.Completions.Request.CreateHeaders,
                 _ request: CerebrasContracts.API.V1.Chat.Completions.Request.Create
-            ) async throws(Cerebras.Failure) -> HTTP.Stream<Cerebras.ChatChunkResponse, Cerebras.Failure>
+            ) async throws(Cerebras.Failure) -> Async.Sequence.Witness<Cerebras.ChatChunkResponse, Cerebras.Failure>
             func create(
                 _ headers: CerebrasContracts.API.V1.Chat.Completions.Request.CreateHeaders,
                 _ request: CerebrasContracts.API.V1.Chat.Completions.Request.Create
@@ -62,7 +63,7 @@ extension CerebrasContracts.API.V1.Chat.Completions {
 }
 
 extension CerebrasContracts.API.V1.Chat.Completions.Request {
-    public struct CreateHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct CreateHeaders: Hashable, HTTP.Header.Record {
         public var xDelayTime: Double?
 
         public init(xDelayTime: Double? = nil) {

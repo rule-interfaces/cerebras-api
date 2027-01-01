@@ -1,3 +1,4 @@
+import Async_Sequence
 public import Cerebras
 public import Interface_Test_Support
 import JSON
@@ -22,7 +23,7 @@ extension Cerebras.API {
                         createStream: { input throws(Cerebras.Failure) in
                             guard !input.request.messages.isEmpty else { throw .refused(.unprocessableContent, reason: nil) }
                             chats.record(input.request)
-                            return HTTP.Stream([])
+                            return Async.Sequence.Witness([])
                         },
                         create: { input throws(Cerebras.Failure) in
                             guard !input.request.messages.isEmpty else { throw .refused(.unprocessableContent, reason: nil) }
@@ -43,7 +44,7 @@ extension Cerebras.API {
                 completions: Cerebras.API.V1.Completions(
                     createStream: { input throws(Cerebras.Failure) in
                         completions.record(input.request)
-                        return HTTP.Stream([])
+                        return Async.Sequence.Witness([])
                     },
                     create: { input throws(Cerebras.Failure) in
                         completions.record(input.request)
