@@ -4,6 +4,7 @@ import HTTP
 import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_9110
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Cerebras {
@@ -35,21 +36,21 @@ extension Cerebras.Streaming {
         return content
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the chunks of a stream are read in order up to its end mark`() async throws {
         let body = Self.chunk("Gene") + Self.chunk("rative") + "data: [DONE]\n\n"
 
         #expect(try await Self.content(body) == ["Gene", "rative"])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a stream that ends without its end mark is cut`() async {
         await #expect(throws: Cerebras.Failure.unreachable) {
             _ = try await Self.content(Self.chunk("Gene"))
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `an error sent in the stream is a refusal`() async {
         let body = Self.chunk("Gene") + #"data: {"status_code":429,"error":{"message":"too many"}}"# + "\n\n"
 
@@ -58,14 +59,14 @@ extension Cerebras.Streaming {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a refusal before the stream gives its status and words`() async {
         await #expect(throws: Cerebras.Failure.refused(.unauthorized, reason: "no key")) {
             _ = try await Self.replying(.unauthorized, #"{"message":"no key"}"#).v1.chat.completions.createStream(.init(), Cerebras.API.Test.Unit.chat)
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a streamed chat completion asks for a stream`() async throws {
         let cerebras = Cerebras.API(sending: { request in
             let body = Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self)

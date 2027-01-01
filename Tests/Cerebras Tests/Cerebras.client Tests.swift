@@ -10,6 +10,7 @@
     import IETF_RFC_6750
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Cerebras {
@@ -18,7 +19,7 @@
     }
 
     extension Cerebras.Client {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the client sends to Cerebras's origin with the bearer token`() async throws {
             // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await.
             let asked = Mutex<[HTTP.Router.Request]>([])

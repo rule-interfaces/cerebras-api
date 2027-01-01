@@ -1,11 +1,12 @@
 import Cerebras
 import Cerebras_Test_Support
 import Interface_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
 struct `Cerebras Call Tests` {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a user names a call type and calls it through the public import`() async throws {
         let get: Cerebras.API.V1.Models.GetModelId.Type = Cerebras.API.V1.Models.GetModelId.self
         let call: Cerebras.API.Call = .v1(.models(.getModelId(modelId: "llama3.1-8b", .init())))

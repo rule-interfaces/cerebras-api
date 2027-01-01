@@ -8,6 +8,7 @@ import IETF_RFC_9110
 import Interface
 import Interface_Test_Support
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 extension Cerebras.API {
@@ -62,7 +63,7 @@ extension Cerebras.API.Test.Unit {
     }
 
     @Test(
-        .timeLimit(.minutes(1)),
+        .hang,
         arguments: [
             #"{"message":"no model","type":"invalid_request_error","param":"model","code":"model_not_found"}"#,
             #"{"error":{"message":"no model"}}"#,
@@ -78,7 +79,7 @@ extension Cerebras.API.Test.Unit {
         }
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `each form of the public model list is read as itself`() async throws {
         let openRouter = #"{"data":[{"id":"cerebras/llama3.1-8b","name":"Llama","created":0,"context_length":8192,"max_output_length":8192,"pricing":{"prompt":"0","completion":"0"}}]}"#
         let cerebras = Self.replying(.ok, openRouter)
@@ -94,7 +95,7 @@ extension Cerebras.API.Test.Unit {
 }
 
 extension Cerebras.API.Test.Integration {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `a chat completion sent through the answer reaches the fake and its reply comes back`() async throws {
         let chats = Interface::Interface.Recording<Cerebras.API.V1.Chat.Completions.Request.Create>()
         let cerebras = Cerebras.API(sending: Cerebras.API.served(.holding(chats)))
@@ -109,7 +110,7 @@ extension Cerebras.API.Test.Integration {
         #expect(chats.calls == [Cerebras.API.Test.Unit.chat])
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `the fake refuses a chat without messages and keeps nothing`() async {
         let chats = Interface::Interface.Recording<Cerebras.API.V1.Chat.Completions.Request.Create>()
         let cerebras = Cerebras.API(sending: Cerebras.API.served(.holding(chats)))
